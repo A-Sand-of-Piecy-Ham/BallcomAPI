@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            
+            html {
+                height: 100%;
+                width: 100%;
+            }
+            body {
+                overflow: hidden;
+                background-color: black;
+                height: 100%;
+                width: 100%;
+                margin: 0;
+            }
+            
+            .fade-in {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100%;
+                width:100%;
+
+                animation: fadeIn ease 8s;
+                -webkit-animation: fadeIn ease 8s;
+                -moz-animation: fadeIn ease 8s;
+                -o-animation: fadeIn ease 8s;
+                -ms-animation: fadeIn ease 8s;
+            }
+            @keyframes fadeIn {
+                0% {opacity:0;}
+                100% {opacity:1;}
+                }
+
+            @-moz-keyframes fadeIn {
+                0% {opacity:0;}
+                100% {opacity:1;}
+            }
+
+            @-webkit-keyframes fadeIn {
+                0% {opacity:0;}
+                100% {opacity:1;}
+            }
+
+            @-o-keyframes fadeIn {
+                0% {opacity:0;}
+                100% {opacity:1;}
+            }
+
+            @-ms-keyframes fadeIn {
+                0% {opacity:0;}
+                100% {opacity:1;}
+            }
+            
+            
+            #banana {
+                margin: 0 0vw;
+                margin-top: -15vh;
+                display: block;
+                /*margin-left: auto;
+                margin-right: auto;
+                margin-top: -10px;
+                margin-bottom: -10px;*/
+                max-height: 130vh;
+                max-width: 150vw;
+                border: 0;
+            }
+        </style>
+            <title>Ballcom</title>
+            <link rel="icon" type="image/x-icon" href='../Images/TempFavicon.ico'>
+            <meta name="description" content="You died fool.">
+            <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0">
+
+
+
+    </head>
+    <body>
+        <div class="fade-in">
+            <img id="banana" src="Images/BallDeath.jpg">
+        </div>
+        
+        <script>
+        </script>    
+    </body>
+    

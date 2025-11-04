@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body {
+            background-color: pink;
+            }
+            
+            #screen {
+                width: 1000px;
+                height: 500px;
+                border: 1px solid #000000;
+                background-color: white;
+                object-fit: contain;
+            }
+            #bnaner {
+                width: 1000px;
+                height: 500px;
+                border: 1px solid #000000;
+                background-color: skyblue;
+            }
+        </style>
+    </head>
+    <body>
+        <canvas id='screen'></canvas>
+        <svg id='bnaner'>
+            <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />    
+        </svg>
+        
+        <script>
+            //alert("bagel1");
+            var canvas = document.getElementById("screen");
+            //alert(c);
+            
+            var ctx = canvas.getContext("2d");
+            
+            var size = 1000;
+            canvas.style.width = size + "px";
+            canvas.style.height = size + "px";
+
+            var scale = window.devicePixelRatio; // Change to 1 on retina screens to see blurry canvas.
+            canvas.width = Math.floor(size * scale);
+            canvas.height = Math.floor(size * scale);
+
+            // Normalize coordinate system to use CSS pixels.
+            ctx.scale(scale, scale);
+            //alert("bagel3");
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0.9*size, 0.9*size);
+            ctx.stroke();
+            
+            
+            var m = Math.matrix([1,0],[0,1]);
+            try{
+                alert(m);
+                alert('ohno');
+            }catch(error){
+                alert(error);
+            }
+        </script>    
+    </body>    
+</html>

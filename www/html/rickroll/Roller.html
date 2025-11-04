@@ -1,0 +1,55 @@
+<!--
+
+Hey CPS! Just wanted to say, big fan. Was feeling a little silly. Might concider not leaving your usb ports open on the Rasberry Pis.
+I just plugged a DIY ducky usb into it. Pretty cool stuff.
+Well thanks for reading this!
+
+This message will self distruct!
+
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Have A Nice Break!</title>
+    
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            height: 100%;
+            width: 100%;
+            background-color: black;
+        }
+
+        #wrapper {
+            display: flex;
+            align-content: center;
+            justify-content: center;
+        }
+
+        #video {
+            height: 100%;
+            width: auto;
+            background: black;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+    <div id="wrapper">
+        <video id="video" controls loop src="/rickroll/RickRoll.mp4">Rickroll Failed ;-;</video>
+    </div>
+
+    <script>
+        var vid = document.getElementById("video");
+
+        vid.onplay = function () {vid.controls = false;}
+    </script>
+
+</body>
+</html>
