@@ -1,0 +1,12 @@
+server {
+	listen 443;
+	listen [::]:443;
+
+	server_name ballcom.dev;
+
+	location /api/ {
+		#proxy_pass http://localhost:8000;
+		proxy_pass unix:ballcom.sock;
+		return 503;
+	}
+}

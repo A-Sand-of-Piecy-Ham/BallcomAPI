@@ -1,3 +1,13 @@
+# Project Specific:
+
+.env
+data/
+*.db
+# Will likely move later:
+www/FastAPI/data/JSON/*
+!www/FastAPI/data/JSON/API_PATH.json
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

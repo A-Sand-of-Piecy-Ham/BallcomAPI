@@ -1,0 +1,101 @@
+services:
+  nginx:
+    build: ./nginx
+    container_name: nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      # - ./api/static:/var/www/static  # optional
+      - ./www/static:/var/www/static  # optional
+      - certbot-etc:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+      - media_storage:/app/media
+      - temp_storage:/app/temp
+    environment:
+      - MEDIA_MOUNT:/app/media
+      - TEMP_MOUNT:/app/temp
+    depends_on:
+      - api
+    networks:
+      - backend
+
+  api:
+    # build: ./api
+    build: ./www
+    container_name: api
+    command: >
+      uvicorn FastAPI.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+      --reload-dir /app/FastAPI
+    volumes:
+      # - ./api:/app
+      - ./www:/app
+      - media_storage:/app/media
+      - temp_storage:/app/temp
+      # - media_storage:/usr/share/nginx/html/media:ro     
+    environment:
+      # - DATABASE_URL=postgresql://user:password@db:5432/mydb
+      - MEDIA_MOUNT:/app/media
+      - TEMP_MOUNT:/app/temp
+      - DATABASE_URL=sqlite:///./FastAPI/data/SQL_Model/database.db
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+    # depends_on:
+    #   - db
+    networks:
+      - backend
+
+  # Only needed when running a postgress server, MySQL is ran by SqlModel in the API container
+  # db:
+  #   image: postgres:15
+  #   container_name: db
+  #   # restart: always
+  #   environment:
+  #     POSTGRES_USER: user
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: mydb
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+  #   networks:
+  #     - backend
+  
+  # Certificate was generated in manual mode and needs to be refreshed manually
+  # If running on server, can set up to auto renew with this service
+  # certbot:
+  #   image: certbot/certbot
+  #   container_name: certbot
+  #   volumes:
+  #     - certbot-etc:/etc/letsencrypt
+  #     - certbot-www:/var/www/certbot
+  #   entrypoint: "/bin/sh -c"
+  #   command: >
+  #     "trap exit TERM;
+  #       while :; 
+  #       do
+  #         certbot renew --webroot -w /var/www/certbot;
+  #         sleep 12h & wait $${!};
+  #       done"
+
+volumes:
+  db_data:
+  certbot-etc:
+  certbot-www:
+  temp_storage:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${MEDIA_MOUNT}
+      o: bind
+  media_storage:
+    driver: local
+    driver_opts:
+      type: none
+      device: ${TEMP_MOUNT}
+      o: bind
+
+networks:
+  backend:
