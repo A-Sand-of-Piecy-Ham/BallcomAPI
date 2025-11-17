@@ -23,3 +23,10 @@ Docker:
 - Make docker-yaml use env variables to toggle dev mode (mounted rather than copied config files, watchdog, and setting debug env var inside containers), rather than using two seperate yaml config files.
 - Add compatibility to serve through AWS and Kubernetes?
     - Kubernetes for production would make easier to deploy on other platforms
+
+
+General:
+- Finish README
+- Finish integration testing suite
+- Integrate plugin system (for example make it easy to plug and play new api endpoints just by dropping in a new directory)
+- Switch to automatic certificate renewal

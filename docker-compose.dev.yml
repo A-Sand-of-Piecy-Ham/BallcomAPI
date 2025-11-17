@@ -7,6 +7,8 @@ services:
       - "443:443"
     volumes:
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/locations-enabled:/etc/nginx/locations-enabled:ro
       # - ./api/static:/var/www/static  # optional
       - ./www/static:/var/www/static  # optional
       - certbot-etc:/etc/letsencrypt
