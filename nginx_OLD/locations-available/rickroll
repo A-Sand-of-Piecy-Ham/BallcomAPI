@@ -1,5 +1,0 @@
-location /rickroll/ {
-  alias /var/www/html/rickroll/;
-  index Roller.html;
-}
-
